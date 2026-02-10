@@ -1,0 +1,34 @@
+# Video Captioning Configuration
+# ================================
+
+# Model settings
+model:
+  path: "THUDM/cogvlm2-llama3-caption"
+  # Quantization: 0 (none), 4 (4-bit), or 8 (8-bit)
+  quantization: 0
+
+# Video processing settings
+video:
+  # Frame sampling strategy: "chat" (1 fps up to max) or "base" (uniform sampling)
+  strategy: "chat"
+  # Maximum number of frames to extract per video
+  max_frames: 24
+  # For "base" strategy: clip boundaries in seconds
+  clip_start_sec: 0
+  clip_end_sec: 60
+
+# Caption generation settings
+generation:
+  prompt: "Please describe this video in detail."
+  temperature: 0.1
+  max_new_tokens: 2048
+  top_k: 1
+  top_p: 0.1
+  do_sample: false
+
+# Output settings
+output:
+  # Output directory for caption files
+  dir: "./output"
+  # Output format: "txt" (one file per video) or "csv" (single file)
+  format: "txt"
